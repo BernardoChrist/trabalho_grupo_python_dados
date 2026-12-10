@@ -81,34 +81,33 @@ def reserva_poltrona(sala_cinema, fileira, poltrona):
     """
 
     # Mantém a execução dentro da estrutura de tratamento de exceções
-    while True:
-        try:
+    try:
 
-            # Verifica se o assento está disponível
-            if sala_cinema[fileira - 1][poltrona - 1] == 0:
+        # Verifica se o assento está disponível
+        if sala_cinema[fileira - 1][poltrona - 1] == 0:
 
-                # Altera o status do assento para ocupado
-                sala_cinema[fileira - 1][poltrona - 1] = 1
+            # Altera o status do assento para ocupado
+            sala_cinema[fileira - 1][poltrona - 1] = 1
 
-                # Exibe a confirmação da reserva
-                print(40 * "=")
-                print("ASSENTO RESERVADO!".center(40))
-
-            else:
-
-                # Informa que o assento já está ocupado
-                print(40 * "=")
-                print("ASSENTO OCUPADO!".center(40))
-                print("ESCOLHA NOVAMENTE!".center(40))
-
-        # Trata índices inexistentes na matriz
-        except IndexError:
+            # Exibe a confirmação da reserva
             print(40 * "=")
-            print("POLTRONA INEXISTENTE!".center(40))
+            print("ASSENTO RESERVADO!".center(40))
+
+        else:
+
+            # Informa que o assento já está ocupado
+            print(40 * "=")
+            print("ASSENTO OCUPADO!".center(40))
             print("ESCOLHA NOVAMENTE!".center(40))
 
-        # Retorna a matriz da sala de cinema
-        return sala_cinema
+    # Trata índices inexistentes na matriz
+    except IndexError:
+        print(40 * "=")
+        print("POLTRONA INEXISTENTE!".center(40))
+        print("ESCOLHA NOVAMENTE!".center(40))
+
+    # Retorna a matriz da sala de cinema
+    return sala_cinema
     
 def finalizar(sala_cinema):
     """
@@ -124,19 +123,15 @@ def finalizar(sala_cinema):
     # Inicializa a contagem de assentos totais
     total_assentos = 0
 
+    # Inicializa a contagem de assentos ocupados
+    ocupacao = 0
+    
     # Percorre todas as fileiras e contabiliza os assentos
     for fileira in sala_cinema:
         for i in fileira:
             total_assentos += 1
-
-    # Inicializa a contagem de assentos ocupados
-    ocupacao = 0
-
-    # Percorre os assentos e contabiliza os que estão reservados
-    for fileira in sala_cinema:
-        for i in fileira:
             if i == 1:
-                ocupacao += 1
+                ocupacao += 1           
 
     # Exibe o título do fechamento
     print(40 * "=")
