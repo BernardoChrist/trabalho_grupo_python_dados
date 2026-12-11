@@ -1,0 +1,30 @@
+#ARQUIVOS DE CREDENCIAIS
+.env
+.env.*
+!.env.example
+#-> Coloquei por hábito.
+
+# ARQUIVOS PYTHON
+__pycache__/
+.venv/
+venv/
+env/
+ENV/
+#-> Se eu esquecer de algo sinalisa com complementa aqui
+
+# ARQUIVOS DE IDE
+.vscode/
+.idea/
+
+# ARQUIVOS DE SISTEMAS OPERACIONAIS
+.DS_Store
+
+#-> Pessoal ponha aqui os aquivos de SO no meu caso to colocando o DS_Store por conta das janelas do MacOS
+
+#ARQUIVOS TEMPORARIOS GIT/GITHUB
+*.orig
+*.rej
+*.github
+
+#DOCUMENTOS
+*.pdf
