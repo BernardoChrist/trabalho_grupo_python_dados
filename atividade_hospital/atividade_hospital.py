@@ -39,36 +39,52 @@
 #     "Quarto_2": "True"
 # }
 
+import os
+import subprocess
+import time
+
+def limpar_tela():
+    """Limpa o terminal de forma compatível com Windows, Linux e macOS."""
+    comando = "cls" if os.name == "nt" else "clear"
+    subprocess.run(comando, shell=True)
+
 def exibir_menu():
     
-    print("\n" + "=" * 25)
+    print("\n" + "=" * 32)
     print("      HOSPITAL XPTO      ")
-    print("=" * 25)
-    print("\n=== Menu ===")
+    print("=" * 32)
+    print("\n============= Menu =============")
     print("1 - Consulta Ambulatorial")
     print("2 - Internação")
     print("3 - Alta Hospitalar")
     print("4 - Listar Quartos")
     print("5 - Faturamento")
     print("6 - Sair do Programa")
+    print("=" * 32)
 
 
 def main():
     #as estruturas compartilhadas entre as branches do grupo serão as debaixo
     #listagem_quartos: False = vazio e True = ocupado
     movimento_hospitalar = {}
-    movimento_financeiro = {}
-    listagem_quartos = {f"Quarto_{i}": False for i in range(1, 21)}
+    listagem_quartos = {
+        f"Quarto_{i}": {"Ocupado": False, "id": None} for i in range(1, 21)
+    }
 
     while True:
-
+        limpar_tela()
         exibir_menu()
 
         try:
-            opcao_usuario = int(input("\nEscolha uma opção do Menu: "))
+            opcao_usuario = int(input("Escolha uma opção: "))
         except ValueError:
-            print("\nEntrada inválida! Digite apenas o número da opção (1 a 6).")
+            print("\n[!] Entrada inválida! Digite apenas um número entre 1 e 6.")
+            time.sleep(2)
             continue
+        except (KeyboardInterrupt, EOFError):
+            print("\n\nInterrupção detectada. Encerrando o sistema do Hospital XPTO...")
+            time.sleep(1.5)
+            break
 
         match opcao_usuario:
             case 1:
@@ -96,7 +112,8 @@ def main():
                 break
 
             case _:
-                print("\nOpção inválida! Escolha um número entre 1 e 6.")
+                print("\n[!] Opção inválida! Escolha um número entre 1 e 6.")
+                time.sleep(1.5)
 
 if __name__ == "__main__":
     main()
