@@ -1,96 +1,74 @@
-# 🎬 Sistema de Reserva de Assentos de Cinema
+# 🐍 Trabalhos em Grupo — Fundamentos de Dados e Lógica de Programação
 
-Bem-vindo ao repositório do **Sistema de Reserva de Assentos de Cinema**! Este projeto foi desenvolvido como parte de um trabalho prático em grupo para aplicar conceitos fundamentais de programação e estrutura de dados utilizando a linguagem **Python**.
+Repositório dedicado aos projetos práticos desenvolvidos em grupo utilizando a linguagem **Python**, com foco em lógica de programação, modularização e estruturas de dados.
 
 🔗 **Repositório Oficial:** [trabalho_grupo_python_dados](https://github.com/BernardoChrist/trabalho_grupo_python_dados)
 
 ---
 
-## 📋 Sobre o Desafio
+## 📂 Estrutura do Repositório
 
-O objetivo deste trabalho foi criar um algoritmo capaz de gerenciar a reserva de poltronas de uma sala de cinema, obedecendo às seguintes regras de negócio:
+O repositório está organizado em pastas independentes para cada desafio prático:
 
-* **Capacidade da Sala:** 10 fileiras com 12 assentos cada, totalizando **120 lugares**.
-* **Estado Inicial:** Todos os assentos começam livres, sendo representados pelo número `0`.
-* **Reserva e Validação:**
-  * O usuário escolhe um lugar informando a **fileira (linha)** e a **poltrona (coluna)**.
-  * Quando reservado com sucesso, o status do assento muda para `1`.
-  * Caso o usuário escolha um assento que já esteja ocupado (`1`) ou informe uma posição que não existe na sala, o sistema exibe uma mensagem de crítica/alerta e solicita uma nova escolha.
-  * A cada tentativa de reserva, o mapa atualizado da sala é exibido na tela.
-* **Encerramento e Fechamento Financeiro:**
-  * O sistema opera continuamente até que um **valor negativo** seja digitado (seja na fileira ou na poltrona).
-  * Cada ingresso/assento reservado possui o valor fixo de **R$ 25,00**.
-  * Ao encerrar, o programa exibe um relatório final contendo a quantidade e o percentual de assentos reservados e livres, além do **valor total arrecadado**.
+```text
+trabalho_grupo_python_dados/
+├── atividade_cinema/     # Desafio 1: Sistema de Reserva de Assentos (Concluído)
+├── atividade_hospital/   # Desafio 2: Sistema do Hospital XPTO (Em desenvolvimento 🚧)
+└── README.md
+```
 
 ---
 
-## 🧠 Construção do Pensamento Lógico
+## 📌 Projetos Desenvolvidos
 
-Para manter o código limpo, organizado e de fácil manutenção, o problema foi dividido em pequenas etapas (modularização), onde cada função tem uma responsabilidade única:
+### 1. 🎬 Sistema de Reserva de Cinema (`atividade_cinema`)
+Algoritmo para gerenciamento e ocupação de uma sala de cinema com **120 lugares** (matriz $10 \times 12$).
 
-1. **Mapeamento da Sala (`mapeamento_cadeiras`):** 
-   Pensamos na sala de cinema como uma grade bidimensional (matriz). Utilizamos laços de repetição aninhados para gerar uma lista contendo 10 sublistas, cada uma preenchida com doze números `0`.
-2. **Visualização (`exibir_sala`):** 
-   Para que o usuário tenha uma experiência visual clara no terminal, criamos uma função dedicada a formatar e alinhar a matriz, desenhando um painel de ocupação fácil de ler.
-3. **Validação e Reserva (`reserva_poltrona`):**
-   * **Ajuste de Índice:** Como humanos contam a partir do `1` (fileira 1 a 10) e o Python conta índices a partir do `0` (0 a 9), subtraímos `1` dos valores digitados (`fileira - 1` e `poltrona - 1`).
-   * **Prevenção de Falhas:** Se o usuário digitar uma poltrona maior que a capacidade (ex: fileira 15), o Python geraria um erro fatal (`IndexError`). Usamos o bloco `try/except` para capturar esse erro de forma elegante e avisar que a poltrona é inexistente, verificando também se o valor no índice é `0` (livre) ou `1` (ocupado).
-4. **Relatório de Fechamento (`finalizar`):** 
-   Ao final do expediente, a função percorre toda a matriz contabilizando quantos `1` existem. Com esse número em mãos, aplicamos matemática básica para descobrir os assentos livres, calcular as porcentagens de ocupação e multiplicar o total de vendas por R$ 25,00.
-5. **Fluxo Principal (`sistema_reserva`):** 
-   É o "maestro" do código. Ele gera a sala inicial e mantém um loop infinito (`while True`) pedindo entradas ao usuário, verificando a condição de parada (número negativo) e acionando as demais funções na ordem correta.
+* **Regras e Funcionalidades:**
+  * Inicialização de todos os assentos livres (`0`) e marcação de ocupação (`1`) via escolha de fileira e poltrona.
+  * Validação e crítica contra assentos já reservados ou coordenadas inexistentes na sala.
+  * Encerramento do sistema ao digitar um valor negativo, gerando um relatório final com estatísticas de ocupação (%) e total arrecadado (R\$ 25,00 por ingresso).
+* **Conceitos de Python aplicados:** Matrizes (listas aninhadas), modularização com funções (`def`), laços `for` e `while`, tratamento de exceções (`try/except IndexError`) e formatação com *f-strings*.
 
 ---
 
-## 🐍 Conhecimentos de Python Utilizados
+### 2. 🏥 Sistema de Gerenciamento — Hospital XPTO (`atividade_hospital`)
+> **Status:** 🚧 *Em desenvolvimento pela equipe em branches dedicadas.*
 
-Durante o desenvolvimento deste algoritmo, aplicamos os seguintes recursos da linguagem:
+Sistema interativo via menu em terminal para controle de atendimentos, leitos e faturamento hospitalar.
 
-* **Modularização com Funções (`def`) e Parâmetros Padrão:** Organização lógica do código e documentação interna com *Docstrings* (`""" ... """`).
-* **Listas Aninhadas (Matrizes):** Manipulação de listas dentro de listas para representar linhas e colunas.
-* **Estruturas de Repetição (`for` e `while`):** Uso do `for` com `range()` para construir e percorrer matrizes, e `while True` com `break` para controlar o menu contínuo.
-* **Estruturas Condicionais (`if / else`):** Tomada de decisão para validar reservas e encerrar o fluxo.
-* **Tratamento de Exceções (`try / except IndexError`):** Garantia de que o programa não trave caso o usuário digite coordenadas fora do limite da matriz.
-* **Manipulação e Formatação de Strings:** Uso de *f-strings* para cálculos e formatação de casas decimais (`:5.2f`), método `.center()` para alinhamento estético no console e operador de desempacotamento (`*fileira`) na função `print()` para exibir os assentos limpos, sem colchetes ou vírgulas.
+* **Regras e Funcionalidades:**
+  * **Consultas Ambulatoriais:** Cadastro de paciente (nome, telefone e especialidade, bloqueando nomes vazios) e cálculo de valores (R\$ 150,00 para *Pediatria* e R\$ 120,00 para demais especialidades).
+  * **Internações e Altas:** Controle de ocupação de **20 quartos** (validação de intervalo entre 1 e 20). Permite internar pacientes (custo de R\$ 500,00) e registrar altas hospitalares liberando o quarto, mantendo o histórico total de internações realizadas.
+  * **Monitoramento e Faturamento:** Listagem em tempo real de quartos livres/ocupados e fechamento financeiro detalhando o volume de consultas, internações e a receita total arrecadada.
+* **Conceitos de Python aplicados:** Listas, dicionários, funções modulares de validação e cadastro, estruturas condicionais (`if/elif/else`), laços de repetição (`while`/`for`) e manipulação de dados em memória.
 
 ---
 
-## 💻 Guia de Como Executar o Programa no VS Code
-
-Siga o passo a passo abaixo para testar e utilizar o sistema na sua máquina usando o **Visual Studio Code**:
+## 💻 Como Executar os Projetos no VS Code
 
 ### 1. Pré-requisitos
-* Ter o **[Python](https://www.python.org/downloads/)** instalado no computador (versão 3.x).
-* Ter o **[Visual Studio Code (VS Code)](https://code.visualstudio.com/)** instalado.
-* *(Recomendado)* Instalar a extensão oficial do **Python** (da Microsoft) dentro do VS Code.
+* [**Python 3.x**](https://www.python.org/downloads/) e [**Git**](https://git-scm.com/downloads) instalados.
+* [**Visual Studio Code**](https://code.visualstudio.com/) com a extensão oficial do **Python**.
 
-### 2. Baixando o Projeto
-Você pode clonar este repositório pelo terminal do VS Code ou baixar o arquivo ZIP:
-
+### 2. Clonando o Repositório
+Abra o terminal ou o VS Code e clone o projeto para a sua máquina:
 ```bash
 git clone https://github.com/BernardoChrist/trabalho_grupo_python_dados.git
+cd trabalho_grupo_python_dados
 ```
 
-Caso tenha baixado o ZIP, extraia a pasta em um local de sua preferência.
-
-### 3. Abrindo e Executando no VS Code
-1. Abra o **VS Code**.
-2. Vá em **File > Open Folder...** (Arquivo > Abrir Pasta...) e selecione a pasta do projeto (`trabalho_grupo_python_dados`).
-3. Na barra lateral esquerda (Explorador), clique no arquivo **`Atividade_Cinema.py`**.
-4. Para rodar o programa, clique no botão de **Play (▷)** no canto superior direito da tela (*Run Python File*), ou abra o terminal integrado (`Ctrl + '` ou `Ctrl + J`) e digite:
+### 3. Executando uma Atividade
+1. Abra a pasta `trabalho_grupo_python_dados` no **VS Code** (**File > Open Folder...**).
+2. Navegue pelo explorador lateral até a pasta desejada (`atividade_cinema` ou `atividade_hospital`) e abra o arquivo `.py` correspondente.
+3. Clique no botão **Run Python File (▷)** no canto superior direito ou execute via terminal integrado (`Ctrl + '`):
 
 ```bash
+# Exemplo para rodar a atividade do cinema:
+cd atividade_cinema
 python Atividade_Cinema.py
 ```
-*(Nota: Em alguns sistemas Linux/Mac, pode ser necessário usar `python3 Atividade_Cinema.py`).*
-
-### 4. Como Usar o Sistema no Terminal
-1. No terminal interativo que se abrirá na parte inferior do VS Code, o programa pedirá:
-   `Informe a fileira desejada (1-10):` -> Digite um número de **1 a 10** e pressione `Enter`.
-2. Em seguida, pedirá:
-   `Informe a poltrona desejada (1-12):` -> Digite um número de **1 a 12** e pressione `Enter`.
-3. O painel de ocupação aparecerá na tela mostrando o seu assento marcado com `1`!
-4. **Para encerrar o programa** e visualizar o relatório financeiro e estatístico, basta digitar qualquer **número negativo** (por exemplo, `-1`) quando o sistema perguntar a fileira ou a poltrona e pressionar `Enter`.
+*(Em sistemas Linux/macOS, utilize `python3` caso necessário).*
 
 ---
-*Trabalho acadêmico desenvolvido em grupo para prática de Python e Estrutura de Dados.*
+*Projetos acadêmicos desenvolvidos em equipe — Unidade Curricular: Fundamentos de Dados e Lógica de Programação.*
