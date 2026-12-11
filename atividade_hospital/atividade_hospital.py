@@ -94,7 +94,7 @@ def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = N
     print("|" + "LISTAGEM GERAL".center(interna) + "|")
     print("-" * largura)
 
-   #-> Padronizando exibição
+    # -> Exibição
     print(
         "|"
         + "QUARTO".center(18)
@@ -151,10 +151,7 @@ def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = N
 
     print("=" * largura)
 
-    # Exibir quartos:
-    
-    vagas_texto = ", ".join(q.replace("_", " ") for q in desocupados) if desocupados else "Nenhuma"
-    ocupados_texto = ", ".join(q.replace("_", " ") for q, _ in ocupados) if ocupados else "Nenhum"
+    # Resumo
 
     print("\n" + "=" * largura)
     print("|" + "RESUMO DE OCUPAÇÃO".center(interna) + "|")
@@ -163,9 +160,6 @@ def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = N
     print("|" + f"{'Total de Quartos:'.rjust(32)} {str(total_quartos).rjust(15)} |".rjust(interna + 1))
     print("|" + f"{'Vagas Livres:'.rjust(32)} {str(len(desocupados)).rjust(15)} |".rjust(interna + 1))
     print("|" + f"{'Quartos Ocupados:'.rjust(32)} {str(len(ocupados)).rjust(15)} |".rjust(interna + 1))
-    print("|" + ("-" * 48 + "|").rjust(interna + 1))
-    print("|" + f" Quartos Livres  : {vagas_texto}".ljust(interna) + "|")
-    print("|" + f" Quartos Ocupados: {ocupados_texto}".ljust(interna) + "|")
     print("=" * largura)
 
 # -> Kevin: Final da minha parte
