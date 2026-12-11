@@ -48,6 +48,79 @@ def limpar_tela():
     comando = "cls" if os.name == "nt" else "clear"
     subprocess.run(comando, shell=True)
 
+# -> KEVIN: Inicio
+
+def classificar_quartos(listagem_quartos: dict) -> tuple[list[tuple[str, object]], list[str]]:
+    '''
+    Separa os quartos em ocupados e desocupados a partir do dicionário compartilhado.
+    Retorna uma tupla no formato: (lista_ocupados, lista_desocupados).
+    '''
+    ocupados = []
+    desocupados = []
+
+    for quarto, dados in listagem_quartos.items():
+        if isinstance(dados, dict):
+            esta_ocupado = bool(dados.get("Ocupado", False))
+            paciente_id = dados.get("id")
+        else:
+            # adicionando um fallback por via das duvidas
+            esta_ocupado = bool(dados)
+            paciente_id = None
+
+        if esta_ocupado:
+            ocupados.append((quarto, paciente_id))
+        else:
+            desocupados.append(quarto)
+
+    return ocupados, desocupados
+
+
+def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = None) -> None:
+    """
+    Exibe o mapa visual dos 20 quartos (Livres e Ocupados), o paciente vinculado
+    (quando disponível) e o resumo geral de vagas.
+    """
+    ocupados, desocupados = classificar_quartos(listagem_quartos)
+    total_quartos = len(listagem_quartos)
+
+    print("\n" + "=" * 54)
+    print("            MAPA DE QUARTOS - HOSPITAL XPTO           ")
+    print("=" * 54)
+
+    for quarto, dados in listagem_quartos.items():
+        nome_quarto = quarto.replace("_", " ")
+
+        if isinstance(dados, dict):
+            esta_ocupado = bool(dados.get("Ocupado", False))
+            paciente_id = dados.get("id")
+        else:
+            esta_ocupado = bool(dados)
+            paciente_id = None
+
+        if esta_ocupado:
+            info_paciente = ""
+            if paciente_id is not None:
+                info_paciente = f" | ID: {paciente_id}"
+                if movimento_hospitalar and paciente_id in movimento_hospitalar:
+                    nome_paciente = movimento_hospitalar[paciente_id].get("nome", "")
+                    if nome_paciente:
+                        info_paciente += f" ({nome_paciente})"
+            print(f"  {nome_quarto:<10} -> [ OCUPADO ]{info_paciente}")
+        else:
+            print(f"  {nome_quarto:<10} -> [  LIVRE  ]")
+
+    print("-" * 54)
+    print(f"Total: {total_quartos} | Vagas livres: {len(desocupados)} | Ocupados: {len(ocupados)}")
+
+    vagas_texto = ", ".join(q.replace("_", " ") for q in desocupados) if desocupados else "Nenhuma"
+    ocupados_texto = ", ".join(q.replace("_", " ") for q, _ in ocupados) if ocupados else "Nenhum"
+
+    print(f"Quartos livres  : {vagas_texto}")
+    print(f"Quartos ocupados: {ocupados_texto}")
+    print("=" * 54)
+
+# -> Kevin: Final da minha parte
+
 def exibir_menu():
     
     print("\n" + "=" * 32)
@@ -100,8 +173,8 @@ def main():
                 print("Alta Hospitalar")
 
             case 4:
-                #listar_quartos()
-                print("Listar Quartos")
+                listar_quartos(listagem_quartos, movimento_hospitalar)
+                input("\nPressione ENTER para voltar ao menu...")
 
             case 5:
                 #faturamento()
