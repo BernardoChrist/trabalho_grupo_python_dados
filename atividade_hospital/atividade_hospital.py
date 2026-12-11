@@ -193,7 +193,7 @@ def imprimir_relatorio(movimento_financeiro, fechamento, status=None):
         print("=" * 161)
         
     print("|" + f"{'ID'}".center(6), end=" | ")
-    for chave in next(iter(movimento_hospitalar.values())).keys():
+    for chave in next(iter(movimento_financeiro.values())).keys():
         titulo = chave.replace("_", " ").upper()
         print(f"{titulo}".center(16), end=" | ")
     print("\n")
