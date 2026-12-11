@@ -81,14 +81,32 @@ def classificar_quartos(listagem_quartos: dict) -> tuple[list[tuple[str, object]
 def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = None) -> None:
     '''
     Exibe o mapa visual dos 20 quartos (Livres e Ocupados), o paciente vinculado
-    (quando disponível) e o resumo geral de vagas.
+    (quando disponível) e o resumo geral de vagas no padrão visual dos relatórios.
     '''
     ocupados, desocupados = classificar_quartos(listagem_quartos)
     total_quartos = len(listagem_quartos)
+    largura = 161
+    interna = largura - 2
 
-    print("\n" + "=" * 54)
-    print("            MAPA DE QUARTOS - HOSPITAL XPTO           ")
-    print("=" * 54)
+    print("\n" + "=" * largura)
+    print("|" + "MAPA DE QUARTOS - HOSPITAL XPTO".center(interna) + "|")
+    print("=" * largura)
+    print("|" + "LISTAGEM GERAL".center(interna) + "|")
+    print("-" * largura)
+
+    # -> Exibição
+    print(
+        "|"
+        + "QUARTO".center(18)
+        + " | "
+        + "STATUS".center(18)
+        + " | "
+        + "ID PACIENTE".center(16)
+        + " | "
+        + "PACIENTE / DETALHES".center(98)
+        + "|"
+    )
+    print("-" * largura)
 
     for quarto, dados in listagem_quartos.items():
         nome_quarto = quarto.replace("_", " ")
@@ -101,26 +119,48 @@ def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = N
             paciente_id = None
 
         if esta_ocupado:
-            info_paciente = ""
+            status_texto = "OCUPADO"
+            id_texto = str(paciente_id) if paciente_id is not None else "-"
+            detalhe_paciente = "Ocupado (sem ID vinculado)"
+
             if paciente_id is not None:
-                info_paciente = f" | ID: {paciente_id}"
+                detalhe_paciente = f"Atendimento #{paciente_id}"
                 if movimento_hospitalar and paciente_id in movimento_hospitalar:
                     nome_paciente = movimento_hospitalar[paciente_id].get("nome", "")
-                    if nome_paciente:
-                        info_paciente += f" ({nome_paciente})"
-            print(f"  {nome_quarto:<10} -> [ OCUPADO ]{info_paciente}")
+                    especialidade = movimento_hospitalar[paciente_id].get("especialidade", "")
+                    if nome_paciente and especialidade:
+                        detalhe_paciente = f"{nome_paciente} ({especialidade})"
+                    elif nome_paciente:
+                        detalhe_paciente = nome_paciente
         else:
-            print(f"  {nome_quarto:<10} -> [  LIVRE  ]")
+            status_texto = "LIVRE"
+            id_texto = "-"
+            detalhe_paciente = "Disponível para internação"
 
-    print("-" * 54)
-    print(f"Total: {total_quartos} | Vagas livres: {len(desocupados)} | Ocupados: {len(ocupados)}")
+        print(
+            "|"
+            + nome_quarto.center(18)
+            + " | "
+            + status_texto.center(18)
+            + " | "
+            + id_texto.center(16)
+            + " | "
+            + detalhe_paciente.center(98)
+            + "|"
+        )
 
-    vagas_texto = ", ".join(q.replace("_", " ") for q in desocupados) if desocupados else "Nenhuma"
-    ocupados_texto = ", ".join(q.replace("_", " ") for q, _ in ocupados) if ocupados else "Nenhum"
+    print("=" * largura)
 
-    print(f"Quartos livres  : {vagas_texto}")
-    print(f"Quartos ocupados: {ocupados_texto}")
-    print("=" * 54)
+    # Resumo
+
+    print("\n" + "=" * largura)
+    print("|" + "RESUMO DE OCUPAÇÃO".center(interna) + "|")
+    print("=" * largura)
+
+    print("|" + f"{'Total de Quartos:'.rjust(32)} {str(total_quartos).rjust(15)} |".rjust(interna + 1))
+    print("|" + f"{'Vagas Livres:'.rjust(32)} {str(len(desocupados)).rjust(15)} |".rjust(interna + 1))
+    print("|" + f"{'Quartos Ocupados:'.rjust(32)} {str(len(ocupados)).rjust(15)} |".rjust(interna + 1))
+    print("=" * largura)
 
 # -> Kevin: Final da minha parte
 
