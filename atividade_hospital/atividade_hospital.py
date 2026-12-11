@@ -15,8 +15,10 @@
 # faturamento
 # movimento_financeiro -> Relatório
 
+# (Kevin)
 # listar quartos
 # listagem_quartos -> Print Mapa
+
 
 # movimento_hospitalar = {
 #     id: {"nome": "Fulano",
@@ -76,10 +78,10 @@ def classificar_quartos(listagem_quartos: dict) -> tuple[list[tuple[str, object]
 
 
 def listar_quartos(listagem_quartos: dict, movimento_hospitalar: dict | None = None) -> None:
-    """
+    '''
     Exibe o mapa visual dos 20 quartos (Livres e Ocupados), o paciente vinculado
     (quando disponível) e o resumo geral de vagas.
-    """
+    '''
     ocupados, desocupados = classificar_quartos(listagem_quartos)
     total_quartos = len(listagem_quartos)
 
