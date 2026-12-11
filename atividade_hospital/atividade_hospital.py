@@ -1,4 +1,43 @@
-#Aqui ficará o código
+# cadastro
+# movimento_hospitalar -> movimento_hospitalar
+
+# internacao
+# movimento_hospitalar -> movimento_hospitalar
+# lista_quartos -> lista_quartos
+
+# (Rodrigo)
+# alta
+# movimento_hospitalar -> movimento_hospitalar
+# movimento_financeiro -> movimento_financeiro
+# listagem_quartos -> listagem_quartos
+
+# (Fabiano)
+# faturamento
+# movimento_financeiro -> Relatório
+
+# listar quartos
+# listagem_quartos -> Print Mapa
+
+# movimento_hospitalar = {
+#     id: {"nome": "Fulano",
+#          "telefone": "(55) 555-2323",
+#          "data": "2026-12-10",
+#          "especialidade": "Pediatria",
+#          "internacao": False,
+#          "status": "Alta"
+# }
+
+# movimento_financeiro = {
+#     {id: {"especialidade": "Pediatria",
+#           "internação": False}
+#     }
+    
+# }
+
+# listagem_quartos = {
+#     "Quarto_1": False,
+#     "Quarto_2": "True"
+# }
 
 def exibir_menu():
     
@@ -15,6 +54,11 @@ def exibir_menu():
 
 
 def main():
+    #as estruturas compartilhadas entre as branches do grupo serão as debaixo
+    #listagem_quartos: False = vazio e True = ocupado
+    movimento_hospitalar = {}
+    movimento_financeiro = {}
+    listagem_quartos = {f"Quarto_{i}": False for i in range(1, 21)}
 
     while True:
 
@@ -28,23 +72,23 @@ def main():
 
         match opcao_usuario:
             case 1:
-                #vamos utilizar a função criada para esse fim
+                #consulta_ambulatorial()
                 print("Consulta Ambulatorial")
 
             case 2:
-                #vamos utilizar a função criada para esse fim
+                #internacao()
                 print("Internação")
 
             case 3:
-                #vamos utilizar a função criada para esse fim
+                #alta_hospitalar()
                 print("Alta Hospitalar")
 
             case 4:
-                #vamos utilizar a função criada para esse fim
+                #listar_quartos()
                 print("Listar Quartos")
 
             case 5:
-                #vamos utilizar a função criada para esse fim
+                #faturamento()
                 print("Faturamento")
 
             case 6:
