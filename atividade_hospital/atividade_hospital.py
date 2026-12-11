@@ -19,12 +19,13 @@
 # listagem_quartos -> Print Mapa
 
 # movimento_hospitalar = {
-#     id: {"nome": "Fulano",
-#          "telefone": "(55) 555-2323",
-#          "data": "2026-12-10",
-#          "especialidade": "Pediatria",
-#          "internacao": False,
-#          "status": "Alta"
+#     id: {
+#       "paciente_id": selecionar_paciente(pacientes),
+#       "data": "2026-12-10",
+#       "especialidade": "Pediatria",
+#       "internacao": False,
+#       "status": "Alta"
+#     }
 # }
 
 # movimento_financeiro = {
@@ -62,6 +63,48 @@ def exibir_menu():
     print("6 - Sair do Programa")
     print("=" * 32)
 
+# Função para cadastrar um paciente
+def cadastrar_paciente(pacientes):
+    nome = input("Nome do paciente: ").strip()
+    while not nome:
+        print("O nome do paciente é obrigatório.")
+        nome = input("Nome do paciente: ").strip()
+
+    telefone = input("Telefone: ").strip()
+
+    paciente_id = max(pacientes, default=0) + 1
+    pacientes[paciente_id] = {
+        "nome": nome,
+        "telefone": telefone,
+    }
+    return paciente_id
+
+# Função para selecionar um paciente
+def selecionar_paciente(pacientes):
+    if not pacientes:
+        print("Nenhum paciente cadastrado. Vamos fazer o primeiro cadastro.")
+        return cadastrar_paciente(pacientes)
+
+    print("\nPacientes cadastrados")
+    for paciente_id, paciente in pacientes.items():
+        print(f"{paciente_id} - {paciente['nome']} | {paciente['telefone']}")
+
+    while True:
+        entrada = input("Digite o ID do paciente ou pressione Enter para cadastrar: ").strip()
+
+        if not entrada:
+            return cadastrar_paciente(pacientes)
+
+        try:
+            paciente_id = int(entrada)
+        except ValueError:
+            print("Digite um ID numérico.")
+            continue
+
+        if paciente_id in pacientes:
+            return paciente_id
+
+        print("Paciente não encontrado. Tente novamente.")
 
 def main():
     #as estruturas compartilhadas entre as branches do grupo serão as debaixo
@@ -70,6 +113,8 @@ def main():
     listagem_quartos = {
         f"Quarto_{i}": {"Ocupado": False, "id": None} for i in range(1, 21)
     }
+
+    pacientes = {}
 
     while True:
         limpar_tela()
