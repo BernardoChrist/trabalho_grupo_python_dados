@@ -436,57 +436,6 @@ def internacao(movimento_hospitalar, listagem_quartos):
 
     exibir_aviso("Quarto reservado com sucesso!")
 
-def main():
-    #as estruturas compartilhadas entre as branches do grupo serão as debaixo
-    #listagem_quartos: False = vazio e True = ocupado
-    movimento_hospitalar = {}
-    listagem_quartos = {
-        f"Quarto_{i}": {"Ocupado": False, "id": None} for i in range(1, 21)
-    }
-
-    while True:
-        limpar_tela()
-        exibir_menu()
-
-        try:
-            opcao_usuario = int(input("Escolha uma opção: "))
-        except ValueError:
-            print("\n[!] Entrada inválida! Digite apenas um número entre 1 e 6.")
-            time.sleep(2)
-            continue
-        except (KeyboardInterrupt, EOFError):
-            print("\n\nInterrupção detectada. Encerrando o sistema do Hospital XPTO...")
-            time.sleep(1.5)
-            break
-
-        match opcao_usuario:
-            case 1:
-                consulta_ambulatorial(movimento_hospitalar)
-                input("\nPressione Enter para voltar ao menu...")
-
-            case 2:
-                internacao(movimento_hospitalar, listagem_quartos)
-                input("\nPressione Enter para voltar ao menu...")
-
-            case 3:
-                movimento_hospitalar, listagem_quartos = alta_hospitalar(movimento_hospitalar, listagem_quartos)
-                
-
-            case 4:
-                listar_quartos(listagem_quartos, movimento_hospitalar)
-                input("\nPressione ENTER para voltar ao menu...")
-
-            case 5:
-                faturamento(movimento_hospitalar)
-
-            case 6:
-                print("\nEncerrando o sistema do Hospital XPTO. Até logo!")
-                break
-
-            case _:
-                print("\n[!] Opção inválida! Escolha um número entre 1 e 6.")
-                time.sleep(1.5)
-
 # FATURAMENTO
 def menu_faturamento():
     print("\n" + "=" * 161)
@@ -644,7 +593,13 @@ def imprimir_relatorio(movimento_financeiro, fechamento, status=None):
         print("=" * 161)
 
 def faturamento(movimento_hospitalar):
-    movimento_finaneiro, fechamento = calculos_faturamento(movimento_hospitalar)
+    try:
+        movimento_finaneiro, fechamento = calculos_faturamento(movimento_hospitalar)
+    except UnboundLocalError:
+        print("\nNão existem atendimentos cadastrados para gerar relatórios.")
+        print("Retornando ao Menu Principal.")
+        time.sleep(3)
+        return
     
     while True:
         menu_faturamento()
@@ -653,20 +608,34 @@ def faturamento(movimento_hospitalar):
             match opcao_usuario:
                 case 1:
                     imprimir_relatorio(movimento_finaneiro, fechamento, status="Liberado")
+                    input("\nPressione Enter para voltar ao menu...")
+                    limpar_tela()
                 case 2:
                     imprimir_relatorio(movimento_finaneiro, fechamento, status="Em Atendimento")
+                    input("\nPressione Enter para voltar ao menu...")
+                    limpar_tela()
                 case 3:
                     imprimir_relatorio(movimento_finaneiro, fechamento)
+                    input("\nPressione Enter para voltar ao menu...")
+                    limpar_tela()
                 case 4:
-                    main()
+                    return
                 case _:
-                    print("\nEntrada inválida! Digite apenas o número da opção (1 ou 2).")
+                    print("\nEntrada inválida! Digite apenas o número da opção (1 a 4).")
         except ValueError:
-            print("\nEntrada inválida! Digite apenas o número da opção (1 ou 2).")
+            print("\nEntrada inválida! Digite apenas o número da opção (1 a 4).")
             continue
 
 # Função para registrar alta hospitalar, liberar quarto e permitir novos registros
 def alta_hospitalar(movimento_hospitalar, listagem_quartos):
+    
+    # Verifica se existem atendimentos cadastrados
+    if not movimento_hospitalar:
+        print("\nNão existe atendimento cadastrado.")
+        print("Retornando ao Menu Principal.")
+        time.sleep(3)
+        return movimento_hospitalar, listagem_quartos
+    
     while True:
         # Lê e valida o ID digitado até encontrar um paciente cadastrado
         while True:
@@ -692,7 +661,7 @@ def alta_hospitalar(movimento_hospitalar, listagem_quartos):
                 for quarto, dados in listagem_quartos.items():
                     if dados["id"] == id_paciente:
                         dados["Ocupado"] = False
-                        dados["id"] = None
+                        dados["id"] = ""
 
             print("Alta registrada!")
 
@@ -714,10 +683,57 @@ def alta_hospitalar(movimento_hospitalar, listagem_quartos):
             print("Digite 's' para sim ou 'n' para não.")
 
         if continuar == "n":
+            return movimento_hospitalar, listagem_quartos
+
+def main():
+    #as estruturas compartilhadas entre as branches do grupo serão as debaixo
+    #listagem_quartos: False = vazio e True = ocupado
+    movimento_hospitalar = {}
+    listagem_quartos = {
+        f"Quarto_{i}": {"Ocupado": False, "id": None} for i in range(1, 21)
+    }
+
+    while True:
+        limpar_tela()
+        exibir_menu()
+
+        try:
+            opcao_usuario = int(input("Escolha uma opção: "))
+        except ValueError:
+            print("\n[!] Entrada inválida! Digite apenas um número entre 1 e 6.")
+            time.sleep(2)
+            continue
+        except (KeyboardInterrupt, EOFError):
+            print("\n\nInterrupção detectada. Encerrando o sistema do Hospital XPTO...")
+            time.sleep(1.5)
             break
 
-        return movimento_hospitalar, listagem_quartos
+        match opcao_usuario:
+            case 1:
+                consulta_ambulatorial(movimento_hospitalar)
+                input("\nPressione Enter para voltar ao menu...")
+
+            case 2:
+                internacao(movimento_hospitalar, listagem_quartos)
+                input("\nPressione Enter para voltar ao menu...")
+
+            case 3:
+                movimento_hospitalar, listagem_quartos = alta_hospitalar(movimento_hospitalar, listagem_quartos)
+            case 4:
+                listar_quartos(listagem_quartos, movimento_hospitalar)
+                input("\nPressione ENTER para voltar ao menu...")
+
+            case 5:
+                faturamento(movimento_hospitalar)
+
+            case 6:
+                print("\nEncerrando o sistema do Hospital XPTO. Até logo!")
+                break
+
+            case _:
+                print("\n[!] Opção inválida! Escolha um número entre 1 e 6.")
+                time.sleep(1.5)
 
 if __name__ == "__main__":
     main()
-
+    
