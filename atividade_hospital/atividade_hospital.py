@@ -256,8 +256,8 @@ def main():
                 print("Internação")
 
             case 3:
-                #alta_hospitalar()
-                print("Alta Hospitalar")
+                movimento_hospitalar, listagem_quartos = alta_hospitalar(movimento_hospitalar, listagem_quartos)
+                
 
             case 4:
                 listar_quartos(listagem_quartos, movimento_hospitalar)
@@ -452,9 +452,59 @@ def faturamento(movimento_hospitalar):
             print("\nEntrada inválida! Digite apenas o número da opção (1 ou 2).")
             continue
 
+# Função para registrar alta hospitalar, liberar quarto e permitir novos registros
+def alta_hospitalar(movimento_hospitalar, listagem_quartos):
+    while True:
+        # Lê e valida o ID digitado até encontrar um paciente cadastrado
+        while True:
+            try:
+                id_paciente = int(input("\nDigite ID do paciente: "))
+                if id_paciente not in movimento_hospitalar:
+                    raise KeyError
+                break
+            except ValueError:
+                print("ID inválido! Digite um ID válido.")
+            except KeyError:
+                print("ID não cadastrado!")
 
+        paciente = movimento_hospitalar[id_paciente]
+
+        # Trata o status e exibe os dados apenas quando uma nova alta é registrada
+        if paciente["status"] == "Liberado":
+            print("Paciente já teve alta!")
+        elif paciente["status"] == "Em Atendimento":
+            paciente["status"] = "Liberado"
+
+            if paciente["internacao"]:
+                for quarto, dados in listagem_quartos.items():
+                    if dados["id"] == id_paciente:
+                        dados["Ocupado"] = False
+                        dados["id"] = None
+
+            print("Alta registrada!")
+
+            print(f"\n--- Dados do paciente {id_paciente} ---")
+            for campo, informacao in paciente.items():
+                if campo == "internacao":
+                    informacao_exibida = "Sim" if informacao else "Não"
+                else:
+                    informacao_exibida = informacao
+                print(f"{campo}: {informacao_exibida}")
+        else:
+            print(f"Status atual não permite alta direta: {paciente['status']}")
+
+        # Pergunta se deseja realizar outro registro de alta
+        while True:
+            continuar = input("\nDeseja registrar outra alta? (s/n): ").strip().lower()
+            if continuar in ("s", "n"):
+                break
+            print("Digite 's' para sim ou 'n' para não.")
+
+        if continuar == "n":
+            break
+
+        return movimento_hospitalar, listagem_quartos
 
 if __name__ == "__main__":
     main()
 
-##
