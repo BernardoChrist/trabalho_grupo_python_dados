@@ -1,0 +1,52 @@
+{
+  "1": {
+    "nome": "João da Silva",
+    "telefone": "(24) 99999-1111",
+    "cpf": "123.456.789-00"
+  },
+  "2": {
+    "nome": "Maria Oliveira",
+    "telefone": "(24) 99888-2222",
+    "cpf": "234.567.890-11"
+  },
+  "3": {
+    "nome": "Carlos Eduardo Santos",
+    "telefone": "(24) 99777-3333",
+    "cpf": "345.678.901-22"
+  },
+  "4": {
+    "nome": "Ana Paula Souza",
+    "telefone": "(24) 99666-4444",
+    "cpf": "456.789.012-33"
+  },
+  "5": {
+    "nome": "Lucas Pereira",
+    "telefone": "(24) 99555-5555",
+    "cpf": "567.890.123-44"
+  },
+  "6": {
+    "nome": "Fernanda Costa",
+    "telefone": "(24) 99444-6666",
+    "cpf": "678.901.234-55"
+  },
+  "7": {
+    "nome": "Rafael Almeida",
+    "telefone": "(24) 99333-7777",
+    "cpf": "789.012.345-66"
+  },
+  "8": {
+    "nome": "Juliana Martins",
+    "telefone": "(24) 99222-8888",
+    "cpf": "890.123.456-77"
+  },
+  "9": {
+    "nome": "Bruno Rocha",
+    "telefone": "(24) 99111-9999",
+    "cpf": "901.234.567-88"
+  },
+  "10": {
+    "nome": "Camila Ferreira",
+    "telefone": "(24) 98888-0000",
+    "cpf": "012.345.678-99"
+  }
+}
