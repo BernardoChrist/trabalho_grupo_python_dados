@@ -49,6 +49,13 @@
 #     }
 # }
 
+# IMPORTS
+
+import json
+from pathlib import Path
+from datetime import date
+import time
+
 
 #-> Kevin: Inicio
 
@@ -136,39 +143,236 @@ def consultar_servicos(veiculos: dict, servicos: dict, clientes: dict | None = N
             print(f"Data de Conclusão : {dados['data_conclusao']}")
         print("-" * 48)
 
+# -> Kevin: Fim. Só to colocando porque não sei se voces tem gitlens nas suas ide's.
+
+# --- FABIANO ---
+# FUNÇÃO QUE IMPORTA JSON EXTERNO PARA POPULAR OS DICIONÁRIOS
+
+def import_db():
+    """Importa os dados dos arquivos JSON da pasta 'assets' para o sistema.
+
+    Lê os arquivos do catálogo de serviços, clientes, ordens de serviço e veículos,
+    convertendo automaticamente as chaves principais de texto para inteiros nos
+    dicionários indexados por ID numérico.
+
+    Returns:
+        list[dict, dict, dict, dict]: Uma lista contendo os quatro dicionários
+        carregados na seguinte ordem:
+            - catalogo_servicos (dict): Serviços padrão indexados por ID (int).
+            - clientes (dict): Dados cadastrais dos clientes indexados por ID (int).
+            - servicos (dict): Ordens de serviço indexadas por ID (int).
+            - veiculos (dict): Veículos cadastrados indexados pela placa (str).
+
+    """
+    
+    arquivos = (
+        "catalogo_servicos.json", 
+        "clientes.json", 
+        "servicos.json", 
+        "veiculos.json"
+    )
+    
+    diretorio = Path(__file__).resolve().parent
+    banco_dados = []
+
+    for nome_arquivo in arquivos:
+        dir_asset = diretorio / "assets" / nome_arquivo
+        
+        with open(dir_asset, "r", encoding="utf-8") as arquivo:
+            dados = json.load(arquivo)
+            
+            if nome_arquivo != "veiculos.json":
+                dados = {int(chave): valor for chave, valor in dados.items()}
+                
+            banco_dados.append(dados)
+    print("Banco de Dados Importado com Sucesso!")         
+
+    return banco_dados
+
+# FUNÇÃO QUE EXPORTA OS DICIONÁRIOS PARA UM JSON EXTERNO
+
+def export_db(catalogo_servicos, clientes, servicos, veiculos):
+    """Exporta e sobrescreve os dicionários do sistema em arquivos JSON na pasta 'assets'.
+
+    Serializa os dados em memória de cada entidade da oficina mecânica e grava
+    nos respectivos arquivos JSON, mantendo a codificação UTF-8 e indentação
+    legível. Caso o diretório 'assets' não exista, ele é criado automaticamente
+    antes da gravação.
+
+    Args:
+        catalogo_servicos (dict): Dicionário contendo os serviços padrão do catálogo.
+        clientes (dict): Dicionário com os dados cadastrais dos clientes.
+        servicos (dict): Dicionário com o registro das ordens de serviços.
+        veiculos (dict): Dicionário com os veículos cadastrados, indexados por placa.
+
+    Returns:
+        None
+    """
+
+    arquivos = (
+        ("catalogo_servicos.json", catalogo_servicos),
+        ("clientes.json", clientes),
+        ("servicos.json", servicos),
+        ("veiculos.json", veiculos),
+    )
+    if "__file__" in globals():
+        diretorio = Path(__file__).resolve().parent
+    else:
+        diretorio = Path.cwd()
+
+    pasta_assets = diretorio / "assets"
+    
+    pasta_assets.mkdir(parents=True, exist_ok=True)
+
+    for nome_arquivo, dados in arquivos:
+        caminho_arquivo = pasta_assets / nome_arquivo
+        with open(caminho_arquivo, "w", encoding="utf-8") as arquivo:
+            json.dump(dados, arquivo, ensure_ascii=False, indent=2)
+    
+    print("Banco de Dados Atualizado com Sucesso!")    
+    time.sleep(3)
+    return     
+
+# --- FUNÇÃO QUE FINALIZA ORDENS DE SERVIÇOS
+
+def finalizar_servico(servicos):
+    """Localiza e finaliza uma ordem de serviço em andamento.
+
+    Solicita ao usuário o código de identificação do serviço, valida sua
+    existência no dicionário e altera seu status para 'Finalizado', registrando
+    a data atual como data de conclusão. Impede a finalização de serviços que
+    já estejam concluídos.
+
+    Args:
+        servicos (dict): Dicionário contendo os registros das ordens de serviço,
+            indexados pelo seu código identificador (int).
+
+    Raises:
+        ValueError: Capturada internamente caso o usuário digite um valor não
+            numérico ao informar o código do serviço, exibindo mensagem de erro
+            e solicitando uma nova entrada.
+
+    """
+    while True:
+        try:
+            id_servico = int(input("Qual Serviço que Finalizar?\n"))
+            if id_servico not in servicos:
+                print("Erro!")
+                print("-" * 30)
+                print(f"O serviço {id_servico} não foi encontrado!\n")
+                continue
+        except ValueError:
+            print("Erro!")
+            print("-" * 30)
+            print("Digito Inválido!\n Informe um código de Serviço Válido!\n")
+            continue
+        
+        if servicos[id_servico]["status"] != "Finalizado":
+            servicos[id_servico].update({
+                "data_conclusao": date.today().strftime("%d/%m/%Y"),
+                "status": "Finalizado"
+            })
+            print("Operação Realizada")
+            print("-" * 30)
+            print(f"O Serviço {id_servico} foi Finalizado!\n")
+            time.sleep(3)
+            return
+        else:
+            print("Erro!")
+            print("-" * 30)
+            print(f"O serviço {id_servico} não está em andamento!")
+            print(f"Foi finalizado em {servicos[id_servico]['data_conclusao']}!\n")
+            time.sleep(3)
+            return
+          
+# FUNÇÕES DO FATURAMENTO
+
+def formatar_moeda(valor):
+    """Formata um valor numérico para o padrão monetário brasileiro (BRL).
+
+    Converte um número inteiro ou decimal em uma string prefixada por 'R$',
+    utilizando pontos como separadores de milhar e vírgula para as casas
+    decimais.
+
+    Args:
+        valor (int | float): O valor numérico a ser formatado.
+
+    Returns:
+        str: String contendo o valor formatado como moeda (ex: 'R$ 1.250,00').
+    """
+
+    return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+def relatorio_faturamento(servicos):
+    """Gera e exibe no console o relatório financeiro e operacional dos serviços.
+
+    Percorre o dicionário de serviços para contabilizar a quantidade total de
+    registros, o volume de atendimentos por status ('Em andamento' e 'Finalizado')
+    e os respectivos montantes financeiros, exibindo a receita disponível em
+    formato tabular.
+
+    Args:
+        servicos (dict): Dicionário contendo os registros das ordens de serviço,
+            onde cada entrada possui ao menos as chaves 'status' (str) e
+            'valor' (int | float).
+
+    Returns:
+        None
+    """
+
+    total_servicos = len(servicos)
+    servicos_andamento = 0
+    servicos_finalizados = 0
+    valor_andamento = 0
+    valor_finalizados = 0
+
+    for id_servico in servicos:
+
+        if servicos[id_servico]["status"] == "Em andamento":
+            servicos_andamento += 1
+            valor_andamento += servicos[id_servico]["valor"]
+
+        elif servicos[id_servico]["status"] == "Finalizado":
+            servicos_finalizados += 1
+            valor_finalizados += servicos[id_servico]["valor"]
+    
+    print("\n" + "=" * 45)
+    print(f"{'RELATÓRIO DE FATURAMENTO':^{45}}")
+    print("=" * 45)
+
+    print(f"{total_servicos:>5} {'Serviços Registrados':<40}")
+    print(f"{servicos_andamento:>5} {'Serviços em Andamento':<40}")
+    print(f"{servicos_finalizados:>5} {'Serviços Finalizados':<40}")
+
+    print("-" * 45)
+
+    print(f"{'Valor em andamento:':>30}{formatar_moeda(valor_andamento):>15}")
+    print(f"{'Valor finalizado:':>30}{formatar_moeda(valor_finalizados):>15}")
+
+    print("-" * 45)
+
+    print(f"{'RECEITA DISPONÍVEL:':>30}{formatar_moeda(valor_finalizados):>15}")
+
+    print("=" * 45)
+    return
+
+
 # usei apenas como teste, depois irei suprimir
 if __name__ == "__main__":
 
-    clientes_teste = {
-        1: {
-            "nome": "João da Silva",
-            "telefone": "(24) 99999-1111",
-            "cpf": "123.456.789-00",
-        }
-    }
+    #Chamada do Import
+    catalogo_servicos, clientes, servicos, veiculos = import_db()
 
-    veiculos_teste = {
-        "ABC1D23": {
-            "codigo_veiculo": 1,
-            "id_cliente": 1,
-            "marca": "Fiat",
-            "modelo": "Uno",
-            "ano": 2020,
-        }
-    }
+    listar_veiculos(veiculos, clientes)
 
-    servicos_teste = {
-        1: {
-            "placa": "ABC1D23",
-            "descricao": "Troca de óleo",
-            "valor": 180.00,
-            "data_entrada": "11/12/2026",
-            "data_conclusao": None,
-            "status": "Em andamento",
-        }
-    }
+    consultar_servicos(veiculos, servicos, clientes)
 
-    listar_veiculos(veiculos_teste, clientes_teste)
-    consultar_servicos(veiculos_teste, servicos_teste, clientes_teste)
+    # Finalizar Servico
+    finalizar_servico(servicos)
 
-    # -> Kevin: Fim. Só to colocando porque não sei se voces tem gitlens nas suas ide's.
+    # Inserir no Menu Finalizar Serviços()
+    relatorio_faturamento(servicos)
+
+    # Inserir no Menu de Encerramento do Sistema e após a execussão
+    # de função que altera os dicionários 
+    export_db(catalogo_servicos, clientes, servicos, veiculos)

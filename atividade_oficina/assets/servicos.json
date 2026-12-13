@@ -1,0 +1,82 @@
+{
+  "1": {
+    "placa": "ABC1D23",
+    "descricao": "Troca de óleo",
+    "valor": 180.0,
+    "data_entrada": "11/12/2026",
+    "data_conclusao": "13/12/2026",
+    "status": "Finalizado"
+  },
+  "2": {
+    "placa": "DEF2E34",
+    "descricao": "Alinhamento e balanceamento",
+    "valor": 150.0,
+    "data_entrada": "10/12/2026",
+    "data_conclusao": "13/12/2026",
+    "status": "Finalizado"
+  },
+  "3": {
+    "placa": "GHI3F45",
+    "descricao": "Troca de pastilhas de freio",
+    "valor": 320.0,
+    "data_entrada": "11/12/2026",
+    "data_conclusao": "13/12/2026",
+    "status": "Finalizado"
+  },
+  "4": {
+    "placa": "JKL4G56",
+    "descricao": "Revisão geral dos 40.000 km",
+    "valor": 850.0,
+    "data_entrada": "08/12/2026",
+    "data_conclusao": "13/12/2026",
+    "status": "Finalizado"
+  },
+  "5": {
+    "placa": "MNO5H67",
+    "descricao": "Substituição da bateria",
+    "valor": 540.0,
+    "data_entrada": "12/12/2026",
+    "data_conclusao": null,
+    "status": "Em andamento"
+  },
+  "6": {
+    "placa": "PQR6I78",
+    "descricao": "Troca da correia dentada",
+    "valor": 680.0,
+    "data_entrada": "07/12/2026",
+    "data_conclusao": "08/12/2026",
+    "status": "Em andamento"
+  },
+  "7": {
+    "placa": "STU7J89",
+    "descricao": "Limpeza de bicos injetores",
+    "valor": 240.0,
+    "data_entrada": "12/12/2026",
+    "data_conclusao": "12/12/2026",
+    "status": "Em andamento"
+  },
+  "8": {
+    "placa": "VWX8K90",
+    "descricao": "Troca de amortecedores dianteiros",
+    "valor": 1150.0,
+    "data_entrada": "09/12/2026",
+    "data_conclusao": "11/12/2026",
+    "status": "Em andamento"
+  },
+  "9": {
+    "placa": "YZA9L01",
+    "descricao": "Recarga de gás do ar-condicionado",
+    "valor": 220.0,
+    "data_entrada": "11/12/2026",
+    "data_conclusao": "11/12/2026",
+    "status": "Em andamento"
+  },
+  "10": {
+    "placa": "BCD0M12",
+    "descricao": "Diagnóstico eletrônico e troca de velas",
+    "valor": 390.0,
+    "data_entrada": "12/12/2026",
+    "data_conclusao": null,
+    "status": "Em andamento"
+  }
+}

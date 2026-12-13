@@ -1,0 +1,72 @@
+{
+  "ABC1D23": {
+    "codigo_veiculo": 1,
+    "id_cliente": 1,
+    "marca": "Fiat",
+    "modelo": "Uno",
+    "ano": 2020
+  },
+  "DEF2E34": {
+    "codigo_veiculo": 2,
+    "id_cliente": 2,
+    "marca": "Volkswagen",
+    "modelo": "Gol",
+    "ano": 2019
+  },
+  "GHI3F45": {
+    "codigo_veiculo": 3,
+    "id_cliente": 3,
+    "marca": "Chevrolet",
+    "modelo": "Onix",
+    "ano": 2022
+  },
+  "JKL4G56": {
+    "codigo_veiculo": 4,
+    "id_cliente": 4,
+    "marca": "Hyundai",
+    "modelo": "HB20",
+    "ano": 2021
+  },
+  "MNO5H67": {
+    "codigo_veiculo": 5,
+    "id_cliente": 5,
+    "marca": "Toyota",
+    "modelo": "Corolla",
+    "ano": 2023
+  },
+  "PQR6I78": {
+    "codigo_veiculo": 6,
+    "id_cliente": 6,
+    "marca": "Honda",
+    "modelo": "Civic",
+    "ano": 2018
+  },
+  "STU7J89": {
+    "codigo_veiculo": 7,
+    "id_cliente": 7,
+    "marca": "Renault",
+    "modelo": "Kwid",
+    "ano": 2022
+  },
+  "VWX8K90": {
+    "codigo_veiculo": 8,
+    "id_cliente": 8,
+    "marca": "Jeep",
+    "modelo": "Renegade",
+    "ano": 2021
+  },
+  "YZA9L01": {
+    "codigo_veiculo": 9,
+    "id_cliente": 9,
+    "marca": "Ford",
+    "modelo": "Ka",
+    "ano": 2019
+  },
+  "BCD0M12": {
+    "codigo_veiculo": 10,
+    "id_cliente": 10,
+    "marca": "Nissan",
+    "modelo": "Kicks",
+    "ano": 2024
+  }
+}
