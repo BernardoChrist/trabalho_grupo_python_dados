@@ -49,7 +49,104 @@
 #     }
 # }
 
-# --- FUNÇÕES QUE IMPORTAM E EXPORTAM O BANCO DE DADOS ---
+# IMPORTS
+
+import json
+from pathlib import Path
+from datetime import date
+import time
+
+
+#-> Kevin: Inicio
+
+def listar_veiculos(veiculos: dict, clientes: dict | None = None) -> None:
+    """Exibe todos os veículos cadastrados ou informa caso a base esteja vazia."""
+    if not veiculos:
+        print("\nNão existem veículos cadastrados!")
+        return
+
+    print("\n" + "=" * 48)
+    print("VEÍCULOS CADASTRADOS".center(48))
+    print("=" * 48)
+
+    for placa, dados in veiculos.items():
+        id_cliente = dados.get("id_cliente")
+        info_cliente = f"ID {id_cliente}"
+
+        if clientes and id_cliente in clientes:
+            nome_cliente = clientes[id_cliente].get("nome", "Não informado")
+            info_cliente = f"{nome_cliente} (ID: {id_cliente})"
+
+        print(f"Código do Veículo : {dados.get('codigo_veiculo', 'N/A')}")
+        print(f"Placa             : {placa}")
+        print(f"Veículo           : {dados.get('marca', '')} {dados.get('modelo', '')} ({dados.get('ano', 'N/A')})")
+        print(f"Proprietário      : {info_cliente}")
+        print("-" * 48)
+
+
+def consultar_servicos(veiculos: dict, servicos: dict, clientes: dict | None = None) -> None:
+    """Solicita a placa, exibe os dados do veículo e lista seu histórico de serviços."""
+    if not veiculos:
+        print("\nNão existem veículos cadastrados!")
+        return
+
+    placa = input("\nInforme a placa do veículo: ").strip().upper().replace("-", "")
+
+    if not placa:
+        print("Placa inválida! Informe uma placa para consultar.")
+        return
+
+    if placa not in veiculos:
+        print(f"Veículo com placa '{placa}' não encontrado no sistema.")
+        return
+
+    veiculo = veiculos[placa]
+    id_cliente = veiculo.get("id_cliente")
+    info_cliente = f"ID {id_cliente}"
+
+    if clientes and id_cliente in clientes:
+        nome_cliente = clientes[id_cliente].get("nome", "Não informado")
+        info_cliente = f"{nome_cliente} (ID: {id_cliente})"
+
+    print("\n" + "=" * 48)
+    print("DADOS DO VEÍCULO".center(48))
+    print("=" * 48)
+    print(f"Código do Veículo : {veiculo.get('codigo_veiculo', 'N/A')}")
+    print(f"Placa             : {placa}")
+    print(f"Marca / Modelo    : {veiculo.get('marca', '')} {veiculo.get('modelo', '')}")
+    print(f"Ano               : {veiculo.get('ano', 'N/A')}")
+    print(f"Proprietário      : {info_cliente}")
+    print("=" * 48)
+
+    servicos_veiculo = [
+        (cod_servico, dados)
+        for cod_servico, dados in servicos.items()
+        if dados.get("placa", "").strip().upper().replace("-", "") == placa
+    ]
+
+    print("HISTÓRICO DE SERVIÇOS".center(48))
+    print("-" * 48)
+
+    if not servicos_veiculo:
+        print("Nenhum serviço registrado para este veículo.")
+        print("=" * 48)
+        return
+
+    for cod_servico, dados in servicos_veiculo:
+        valor_brl = f"R$ {dados.get('valor', 0.0):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        print(f"Código do Serviço : {cod_servico}")
+        print(f"Descrição         : {dados.get('descricao', 'N/A')}")
+        print(f"Data de Entrada   : {dados.get('data_entrada', 'N/A')}")
+        print(f"Valor             : {valor_brl}")
+        print(f"Situação          : {dados.get('status', 'N/A')}")
+        if dados.get("data_conclusao"):
+            print(f"Data de Conclusão : {dados['data_conclusao']}")
+        print("-" * 48)
+
+# -> Kevin: Fim. Só to colocando porque não sei se voces tem gitlens nas suas ide's.
+
+# --- FABIANO ---
+# FUNÇÃO QUE IMPORTA JSON EXTERNO PARA POPULAR OS DICIONÁRIOS
 
 def import_db():
     """Importa os dados dos arquivos JSON da pasta 'assets' para o sistema.
@@ -59,16 +156,13 @@ def import_db():
     dicionários indexados por ID numérico.
 
     Returns:
-        tuple[dict, dict, dict, dict]: Uma tupla contendo os quatro dicionários
+        list[dict, dict, dict, dict]: Uma lista contendo os quatro dicionários
         carregados na seguinte ordem:
             - catalogo_servicos (dict): Serviços padrão indexados por ID (int).
             - clientes (dict): Dados cadastrais dos clientes indexados por ID (int).
             - servicos (dict): Ordens de serviço indexadas por ID (int).
             - veiculos (dict): Veículos cadastrados indexados pela placa (str).
 
-    Raises:
-        FileNotFoundError: Se algum dos arquivos JSON não for encontrado na pasta 'assets'.
-        json.JSONDecodeError: Se algum arquivo JSON estiver vazio ou com sintaxe inválida.
     """
     
     arquivos = (
@@ -82,8 +176,7 @@ def import_db():
     banco_dados = []
 
     for nome_arquivo in arquivos:
-        dir_asset = f"{diretorio}/assets/{nome_arquivo}"
-        print(dir_asset)
+        dir_asset = diretorio / "assets" / nome_arquivo
         
         with open(dir_asset, "r", encoding="utf-8") as arquivo:
             dados = json.load(arquivo)
@@ -92,43 +185,194 @@ def import_db():
                 dados = {int(chave): valor for chave, valor in dados.items()}
                 
             banco_dados.append(dados)
+    print("Banco de Dados Importado com Sucesso!")         
 
     return banco_dados
+
+# FUNÇÃO QUE EXPORTA OS DICIONÁRIOS PARA UM JSON EXTERNO
 
 def export_db(catalogo_servicos, clientes, servicos, veiculos):
     """Exporta e sobrescreve os dicionários do sistema em arquivos JSON na pasta 'assets'.
 
     Serializa os dados em memória de cada entidade da oficina mecânica e grava
     nos respectivos arquivos JSON, mantendo a codificação UTF-8 e indentação
-    legível.
+    legível. Caso o diretório 'assets' não exista, ele é criado automaticamente
+    antes da gravação.
 
     Args:
         catalogo_servicos (dict): Dicionário contendo os serviços padrão do catálogo.
         clientes (dict): Dicionário com os dados cadastrais dos clientes.
-        servicos (dict): Dicionário com o registro das ordens de serviço.
+        servicos (dict): Dicionário com o registro das ordens de serviços.
         veiculos (dict): Dicionário com os veículos cadastrados, indexados por placa.
 
     Returns:
         None
     """
+
     arquivos = (
         ("catalogo_servicos.json", catalogo_servicos),
         ("clientes.json", clientes),
         ("servicos.json", servicos),
         ("veiculos.json", veiculos),
     )
-    diretorio = Path(__file__).resolve().parent
+    if "__file__" in globals():
+        diretorio = Path(__file__).resolve().parent
+    else:
+        diretorio = Path.cwd()
+
+    pasta_assets = diretorio / "assets"
+    
+    pasta_assets.mkdir(parents=True, exist_ok=True)
 
     for nome_arquivo, dados in arquivos:
-        dir_asset = f"{diretorio}/assets/{nome_arquivo}"
-
-        with open(dir_asset, "w", encoding="utf-8") as arquivo:
+        caminho_arquivo = pasta_assets / nome_arquivo
+        with open(caminho_arquivo, "w", encoding="utf-8") as arquivo:
             json.dump(dados, arquivo, ensure_ascii=False, indent=2)
+    
+    print("Banco de Dados Atualizado com Sucesso!")    
+    time.sleep(3)
+    return     
+
+# --- FUNÇÃO QUE FINALIZA ORDENS DE SERVIÇOS
+
+def finalizar_servico(servicos):
+    """Localiza e finaliza uma ordem de serviço em andamento.
+
+    Solicita ao usuário o código de identificação do serviço, valida sua
+    existência no dicionário e altera seu status para 'Finalizado', registrando
+    a data atual como data de conclusão. Impede a finalização de serviços que
+    já estejam concluídos.
+
+    Args:
+        servicos (dict): Dicionário contendo os registros das ordens de serviço,
+            indexados pelo seu código identificador (int).
+
+    Raises:
+        ValueError: Capturada internamente caso o usuário digite um valor não
+            numérico ao informar o código do serviço, exibindo mensagem de erro
+            e solicitando uma nova entrada.
+
+    """
+    while True:
+        try:
+            id_servico = int(input("Qual Serviço que Finalizar?\n"))
+            if id_servico not in servicos:
+                print("Erro!")
+                print("-" * 30)
+                print(f"O serviço {id_servico} não foi encontrado!\n")
+                continue
+        except ValueError:
+            print("Erro!")
+            print("-" * 30)
+            print("Digito Inválido!\n Informe um código de Serviço Válido!\n")
+            continue
+        
+        if servicos[id_servico]["status"] != "Finalizado":
+            servicos[id_servico].update({
+                "data_conclusao": date.today().strftime("%d/%m/%Y"),
+                "status": "Finalizado"
+            })
+            print("Operação Realizada")
+            print("-" * 30)
+            print(f"O Serviço {id_servico} foi Finalizado!\n")
+            time.sleep(3)
+            return
+        else:
+            print("Erro!")
+            print("-" * 30)
+            print(f"O serviço {id_servico} não está em andamento!")
+            print(f"Foi finalizado em {servicos[id_servico]['data_conclusao']}!\n")
+            time.sleep(3)
+            return
+          
+# FUNÇÕES DO FATURAMENTO
+
+def formatar_moeda(valor):
+    """Formata um valor numérico para o padrão monetário brasileiro (BRL).
+
+    Converte um número inteiro ou decimal em uma string prefixada por 'R$',
+    utilizando pontos como separadores de milhar e vírgula para as casas
+    decimais.
+
+    Args:
+        valor (int | float): O valor numérico a ser formatado.
+
+    Returns:
+        str: String contendo o valor formatado como moeda (ex: 'R$ 1.250,00').
+    """
+
+    return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+def relatorio_faturamento(servicos):
+    """Gera e exibe no console o relatório financeiro e operacional dos serviços.
+
+    Percorre o dicionário de serviços para contabilizar a quantidade total de
+    registros, o volume de atendimentos por status ('Em andamento' e 'Finalizado')
+    e os respectivos montantes financeiros, exibindo a receita disponível em
+    formato tabular.
+
+    Args:
+        servicos (dict): Dicionário contendo os registros das ordens de serviço,
+            onde cada entrada possui ao menos as chaves 'status' (str) e
+            'valor' (int | float).
+
+    Returns:
+        None
+    """
+
+    total_servicos = len(servicos)
+    servicos_andamento = 0
+    servicos_finalizados = 0
+    valor_andamento = 0
+    valor_finalizados = 0
+
+    for id_servico in servicos:
+
+        if servicos[id_servico]["status"] == "Em andamento":
+            servicos_andamento += 1
+            valor_andamento += servicos[id_servico]["valor"]
+
+        elif servicos[id_servico]["status"] == "Finalizado":
+            servicos_finalizados += 1
+            valor_finalizados += servicos[id_servico]["valor"]
+    
+    print("\n" + "=" * 45)
+    print(f"{'RELATÓRIO DE FATURAMENTO':^{45}}")
+    print("=" * 45)
+
+    print(f"{total_servicos:>5} {'Serviços Registrados':<40}")
+    print(f"{servicos_andamento:>5} {'Serviços em Andamento':<40}")
+    print(f"{servicos_finalizados:>5} {'Serviços Finalizados':<40}")
+
+    print("-" * 45)
+
+    print(f"{'Valor em andamento:':>30}{formatar_moeda(valor_andamento):>15}")
+    print(f"{'Valor finalizado:':>30}{formatar_moeda(valor_finalizados):>15}")
+
+    print("-" * 45)
+
+    print(f"{'RECEITA DISPONÍVEL:':>30}{formatar_moeda(valor_finalizados):>15}")
+
+    print("=" * 45)
+    return
 
 
-# ----- RODAR NA MAIN -----
-import json
-from pathlib import Path
+# usei apenas como teste, depois irei suprimir
+if __name__ == "__main__":
 
+    #Chamada do Import
+    catalogo_servicos, clientes, servicos, veiculos = import_db()
 
-catalogo_servicos, clientes, servicos, veiculos = import_db()
+    listar_veiculos(veiculos, clientes)
+
+    consultar_servicos(veiculos, servicos, clientes)
+
+    # Finalizar Servico
+    finalizar_servico(servicos)
+
+    # Inserir no Menu Finalizar Serviços()
+    relatorio_faturamento(servicos)
+
+    # Inserir no Menu de Encerramento do Sistema e após a execussão
+    # de função que altera os dicionários 
+    export_db(catalogo_servicos, clientes, servicos, veiculos)

@@ -1,9 +1,26 @@
 {
-"1": {"descricao": "Troca de óleo", "valor": 180.00},
-"2": {"descricao": "Alinhamento", "valor": 100.00},
-"3": {"descricao": "Balanceamento", "valor": 80.00},
-"4": {"descricao": "Revisão completa", "valor": 450.00},
-"5": {"descricao": "Troca de pastilhas de freio", "valor":
-250.00},
-"6": {"descricao": "Diagnóstico eletrônico", "valor": 120.00}
+  "1": {
+    "descricao": "Troca de óleo",
+    "valor": 180.0
+  },
+  "2": {
+    "descricao": "Alinhamento",
+    "valor": 100.0
+  },
+  "3": {
+    "descricao": "Balanceamento",
+    "valor": 80.0
+  },
+  "4": {
+    "descricao": "Revisão completa",
+    "valor": 450.0
+  },
+  "5": {
+    "descricao": "Troca de pastilhas de freio",
+    "valor": 250.0
+  },
+  "6": {
+    "descricao": "Diagnóstico eletrônico",
+    "valor": 120.0
+  }
 }
