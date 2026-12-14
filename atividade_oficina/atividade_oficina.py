@@ -59,6 +59,8 @@ import os
 import subprocess
 import tkinter as tk
 from tkinter import messagebox, simpledialog
+from rich.console import Console
+from rich.table import Table
 
 
 #-> Kevin: Inicio
@@ -235,7 +237,87 @@ def export_db(catalogo_servicos, clientes, servicos, veiculos):
     
     print("Banco de Dados Atualizado com Sucesso!")    
     time.sleep(3)
-    return     
+    return
+
+def registrar_servico(veiculos, catalogo_servicos, servicos, clientes):
+    console = Console()
+    placa = console.input("[bold cyan]Digite a placa do veículo:[/] ").strip().upper()
+
+    if placa not in veiculos:
+        console.print("Veículo não cadastrado.", style="bold red")
+        resposta = console.input("Deseja cadastrar o veículo? (S/N): ").strip().upper()
+        if resposta != "S":
+            return
+
+        cadastro_veiculos(veiculos, clientes)
+        if placa not in veiculos:
+            console.print(f"A placa {placa} não foi cadastrada.", style="bold red")
+            return
+
+    codigo_servico = max((int(codigo) for codigo in servicos), default=0) + 1
+    data_entrada = date.today().strftime("%d/%m/%Y")
+
+    tabela = Table(title="Serviços da oficina", header_style="bold cyan", show_lines=True)
+    tabela.add_column("OPÇÃO", justify="center")
+    tabela.add_column("SERVIÇO", justify="center")
+    tabela.add_column("VALOR", justify="center", style="green")
+
+    for codigo, item in catalogo_servicos.items():
+        valor_formatado = f"R$ {item['valor']:.2f}".replace(".", ",")
+        tabela.add_row(str(codigo), item["descricao"], valor_formatado)
+
+    tabela.add_row("0", "Concluir registro", "")
+    console.clear()
+    console.print(tabela)
+
+    itens_da_ordem = {}
+    while True:
+        try:
+            opcao = int(console.input("[bold cyan]Escolha um serviço:[/] "))
+        except ValueError:
+            console.print("Digite o número de uma opção da tabela.", style="bold red")
+            continue
+
+        if opcao == 0:
+            break
+
+        if opcao not in catalogo_servicos:
+            console.print("Opção de serviço inválida.", style="bold red")
+            continue
+
+        item = catalogo_servicos[opcao]
+        itens_da_ordem[codigo_servico] = {
+            "placa": placa,
+            "descricao": item["descricao"],
+            "valor": item["valor"],
+            "data_entrada": data_entrada,
+            "data_conclusao": None,
+            "status": "Em andamento",
+        }
+        codigo_servico += 1
+        console.print(f"{item['descricao']} adicionado.", style="green")
+
+    if not itens_da_ordem:
+        console.print("Nenhum serviço foi selecionado.", style="yellow")
+        return
+
+    servicos.update(itens_da_ordem)
+
+    resumo = Table(
+        title=f"Serviços registrados | {placa} | {data_entrada}",
+        header_style="bold green",
+    )
+    resumo.add_column("Código")
+    resumo.add_column("Serviço")
+    resumo.add_column("Valor", justify="right")
+    resumo.add_column("Status")
+
+    for codigo, item in itens_da_ordem.items():
+        valor_formatado = f"R$ {item['valor']:.2f}".replace(".", ",")
+        resumo.add_row(str(codigo), item["descricao"], valor_formatado, item["status"])
+
+    console.clear()
+    console.print(resumo)
 
 # --- FUNÇÃO QUE FINALIZA ORDENS DE SERVIÇOS
 
@@ -770,8 +852,9 @@ def main():
                 input("\nPressione Enter para voltar ao menu...")
                 limpar_tela()
             case 3:
-                #registrar_servico()
-                print("\n= Registrar Serviço =")
+                registrar_servico(veiculos, catalogo_servicos, servicos, clientes)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
             case 4:
                 listar_veiculos(veiculos, clientes)
                 input("\nPressione Enter para voltar ao menu...")
