@@ -259,7 +259,7 @@ def finalizar_servico(servicos):
     """
     while True:
         try:
-            id_servico = int(input("Qual Serviço que Finalizar?\n"))
+            id_servico = int(input("Qual Serviço quer finalizar?"))
             if id_servico not in servicos:
                 print("Erro!")
                 print("-" * 30)
@@ -766,8 +766,9 @@ def main():
                 input("\nPressione Enter para voltar ao menu...")
                 limpar_tela()
             case 2:
-                #cadastrar_veiculo()
-                print("\n= Cadastrar Veículo =")
+                cadastro_veiculos(veiculos, clientes)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
             case 3:
                 #registrar_servico()
                 print("\n= Registrar Serviço =")
