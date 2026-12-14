@@ -341,7 +341,7 @@ def finalizar_servico(servicos):
     """
     while True:
         try:
-            id_servico = int(input("Qual Serviço quer finalizar?"))
+            id_servico = int(input("Qual Serviço quer finalizar? "))
             if id_servico not in servicos:
                 print("Erro!")
                 print("-" * 30)
@@ -515,7 +515,7 @@ def cadastrar_cliente(clientes):
 def input_popup(titulo, mensagem, tipo=str):
     # Garante que a primeira linha tenha pelo menos 65 caracteres para manter a largura
     linhas = mensagem.split("\n")
-    linhas[0] = linhas[0].ljust(65)
+    linhas[0] = linhas[0].ljust(70)
     mensagem_formatada = "\n".join(linhas)
 
     janela = tk.Tk()
@@ -527,7 +527,7 @@ def input_popup(titulo, mensagem, tipo=str):
 
     def definir_tamanho():
         for filho in janela.winfo_children():
-            filho.geometry(f"300x{altura}")
+            filho.geometry(f"375x{altura}")
 
     # 15ms dá tempo suficiente para o Tkinter criar o diálogo antes de redimensionar
     janela.after(15, definir_tamanho)
@@ -541,7 +541,7 @@ def input_popup(titulo, mensagem, tipo=str):
 
 
 def msg_popup(titulo, mensagem):
-    mensagem = mensagem.ljust(65)
+    mensagem = mensagem.ljust(70)
     # Cria e esconde a janela principal em branco do tkinter
     janela = tk.Tk()
     janela.withdraw()

@@ -68,5 +68,13 @@
     "marca": "Nissan",
     "modelo": "Kicks",
     "ano": 2024
+  },
+  "AAA2D22": {
+    "codigo_veiculo": 11,
+    "id_cliente": 11,
+    "marca": "Fiat",
+    "modelo": "Uno",
+    "motorizacao": "Flex",
+    "ano": "2015"
   }
 }

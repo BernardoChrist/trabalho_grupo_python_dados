@@ -78,5 +78,21 @@
     "data_entrada": "12/12/2026",
     "data_conclusao": null,
     "status": "Em andamento"
+  },
+  "11": {
+    "placa": "ABC1D23",
+    "descricao": "Troca de óleo",
+    "valor": 180.0,
+    "data_entrada": "14/12/2026",
+    "data_conclusao": "14/12/2026",
+    "status": "Finalizado"
+  },
+  "12": {
+    "placa": "ABC1D23",
+    "descricao": "Revisão completa",
+    "valor": 450.0,
+    "data_entrada": "14/12/2026",
+    "data_conclusao": "14/12/2026",
+    "status": "Finalizado"
   }
 }
