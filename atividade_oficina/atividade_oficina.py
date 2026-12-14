@@ -788,15 +788,14 @@ def atribuir_variaveis():
     servicos = {}
 
     # Tabela fixa com os serviços oferecidos pela oficina e seus respectivos valores
-    catalogo_servicos = {
-        "Troca de óleo": 180.00,
-        "Alinhamento": 100.00,
-        "Balanceamento": 80.00,
-        "Revisão completa": 450.00,
-        "Pastilhas de freio": 250.00,
-        "Diagnóstico eletrônico": 120.00,
-    }
-    return catalogo_servicos, clientes, servicos, veiculos
+    catalogo_servicos = {{
+        1: {"descricao": "Troca de óleo", "valor": 180.0},
+        2: {"descricao": "Alinhamento", "valor": 100.0},
+        3: {"descricao": "Balanceamento", "valor": 80.0},
+        4: {"descricao": "Revisão completa", "valor": 450.0},
+        5: {"descricao": "Troca de pastilhas de freio","valor": 250.0},
+        6: {"descricao": "Diagnóstico eletrônico", "valor": 120.0}
+        }}
 
 def mostrar_menu():
     """Exibe as opções disponíveis no menu principal"""
