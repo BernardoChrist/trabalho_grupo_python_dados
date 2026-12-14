@@ -55,6 +55,8 @@ import json
 from pathlib import Path
 from datetime import date
 import time
+import os
+import subprocess
 
 
 #-> Kevin: Inicio
@@ -356,23 +358,108 @@ def relatorio_faturamento(servicos):
     print("=" * 45)
     return
 
+# Início - Rodrigo Jandre
+
+
+def atribuir_variaveis():
+    """Inicializa os dicionários vazios e o catálogo fixo de serviços da oficina."""
+
+    # Dicionários iniciais vazios para armazenar os registros do sistema em memória
+    clientes = {}
+    veiculos = {}
+    servicos = {}
+
+    # Tabela fixa com os serviços oferecidos pela oficina e seus respectivos valores
+    catalogo_servicos = {
+        "Troca de óleo": 180.00,
+        "Alinhamento": 100.00,
+        "Balanceamento": 80.00,
+        "Revisão completa": 450.00,
+        "Pastilhas de freio": 250.00,
+        "Diagnóstico eletrônico": 120.00,
+    }
+    return catalogo_servicos, clientes, servicos, veiculos
+
+def mostrar_menu():
+    """Exibe as opções disponíveis no menu principal"""
+    print("\n========Menu=========\n")
+    print("1-Cadastro de Cliente")
+    print("2-Cadastro de Veículo")
+    print("3-Registrar Serviço")
+    print("4-Listar Veículos")
+    print("5-Consultar Serviços")
+    print("6-Finalizar Serviço")
+    print("7-Faturamento")
+    print("0-Sair do sistema\n")
+    print("=====================\n")
+
+def limpar_tela():
+    """Limpa o terminal de forma compatível com Windows, Linux e macOS."""
+    comando = "cls" if os.name == "nt" else "clear"
+    subprocess.run(comando, shell=True)
+
+def main():
+    """Executa o loop principal do menu, carrega os dados e direciona as opções."""
+    # Carrega/desempacota os dicionários do sistema no escopo da função main
+    try:
+        catalogo_servicos, clientes, servicos, veiculos = import_db()
+    except FileNotFoundError:
+        catalogo_servicos, clientes, servicos, veiculos = atribuir_variaveis()
+
+    limpar_tela()
+
+    # Mantém o menu ativo continuamente até que o usuário escolha sair ou interrompa
+    while True:
+        # Exibe as opções disponíveis no menu principal
+        mostrar_menu()
+
+        # Lê a opção do usuário e trata entradas inválidas ou interrupção pelo teclado
+        try:
+            opcoes = int(input("Escolha uma opção: "))
+        except ValueError:
+            print("\n=== Entrada inválida! === \nDigite apenas uma opção entre 0 e 7.")
+            continue
+        except KeyboardInterrupt:
+            print("\n= Operação cancelada pelo usuário. =")
+            break
+
+        # Direciona a execução para a função correspondente à opção numérica escolhida
+        match opcoes:
+            case 1:
+                #cadastrar_cliente()
+                print("\n= Cadastrar Cliente =")
+            case 2:
+                #cadastrar_veiculo()
+                print("\n= Cadastrar Veículo =")
+            case 3:
+                #registrar_servico()
+                print("\n= Registrar Serviço =")
+            case 4:
+                listar_veiculos(veiculos, clientes)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
+            case 5:
+                consultar_servicos(veiculos, servicos, clientes)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
+            case 6:
+                finalizar_servico(servicos)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
+            case 7:
+                relatorio_faturamento(servicos)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
+            case 0:
+                export_db(catalogo_servicos, clientes, servicos, veiculos)
+                print("\n= Sistema encerrado.=")
+                break
+            case _:
+                print("\n== Opção inválida! == \nDigite uma opção entre 0 e 7.")
+
+
+# Fim - Rodrigo Jandre
 
 # usei apenas como teste, depois irei suprimir
 if __name__ == "__main__":
-
-    #Chamada do Import
-    catalogo_servicos, clientes, servicos, veiculos = import_db()
-
-    listar_veiculos(veiculos, clientes)
-
-    consultar_servicos(veiculos, servicos, clientes)
-
-    # Finalizar Servico
-    finalizar_servico(servicos)
-
-    # Inserir no Menu Finalizar Serviços()
-    relatorio_faturamento(servicos)
-
-    # Inserir no Menu de Encerramento do Sistema e após a execussão
-    # de função que altera os dicionários 
-    export_db(catalogo_servicos, clientes, servicos, veiculos)
+    main()
