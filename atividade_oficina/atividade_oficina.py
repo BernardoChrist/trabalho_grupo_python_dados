@@ -358,9 +358,76 @@ def relatorio_faturamento(servicos):
     print("=" * 45)
     return
 
+# Matheus
+
+def cadastrar_cliente(clientes):
+    """Cadastra um novo cliente no dicionário de clientes após validar os dados.
+
+    Solicita nome completo, telefone e CPF do cliente. Valida se os campos
+    obrigatórios foram preenchidos, verifica se o CPF possui 11 dígitos
+    numéricos e impede o cadastro de CPFs duplicados. 
+    Gera um novo ID sequencial em string para o registro.
+
+    Args:
+        clientes (dict[str, dict[str, str]]): Dicionário que armazena os
+            clientes cadastrados, mapeando o ID (str) para os dados do
+            cliente ('nome', 'telefone' e 'cpf').
+
+    Returns:
+        None: A função modifica o dicionário `clientes` diretamente e exibe
+        mensagens de status no console.
+    """
+    
+    while True:
+        nome = input("Nome completo: ")
+        if nome is None:
+            return
+
+        nome = nome.strip()
+        if not nome:
+            print("ERRO!\nO nome do cliente não pode ficar vazio!")
+            continue
+        break
+
+    while True:
+        telefone = input("Telefone (ex: (24) 99999-1111): ")
+        if telefone is None:
+            return
+
+        telefone = telefone.strip()
+        if not telefone:
+            print("ERRO!\nO telefone é obrigatório!")
+            continue
+        break
+
+    while True:
+        entrada_cpf = input("CPF (somente números): ")
+        if entrada_cpf is None:
+            return
+
+        cpf_limpo = entrada_cpf.strip().replace(".", "").replace("-", "")
+
+        if not cpf_limpo.isdigit() or len(cpf_limpo) != 11:
+            print("ERRO!\nO CPF deve conter exatamente 11 dígitos numéricos!")
+            continue
+
+        if any(dados["cpf"] == cpf_limpo for dados in clientes.values()):
+            print("ERRO!\nJá existe um cliente cadastrado com este CPF!")
+            continue
+
+        break
+
+    id_cliente = max(clientes.keys(), default=0) + 1
+    clientes[id_cliente] = {
+        "nome": nome,
+        "telefone": telefone,
+        "cpf": cpf_limpo,
+    }
+
+    print("SUCESSO!")
+    print(f"Cliente cadastrado com sucesso!\nID do cliente: {id_cliente}")
+
 # Início - Rodrigo Jandre
-
-
 def atribuir_variaveis():
     """Inicializa os dicionários vazios e o catálogo fixo de serviços da oficina."""
 
@@ -426,8 +493,9 @@ def main():
         # Direciona a execução para a função correspondente à opção numérica escolhida
         match opcoes:
             case 1:
-                #cadastrar_cliente()
-                print("\n= Cadastrar Cliente =")
+                cadastrar_cliente(clientes)
+                input("\nPressione Enter para voltar ao menu...")
+                limpar_tela()
             case 2:
                 #cadastrar_veiculo()
                 print("\n= Cadastrar Veículo =")
