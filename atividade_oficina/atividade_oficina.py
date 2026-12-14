@@ -1,84 +1,3 @@
-# #Arquivo Python para iniciar o desenvolvimento da Atividade da Oficina
-
-# 1. Dicionário de Clientes (clientes) Chave principal: código único do cliente (int, sequencial).
-
-# clientes = {
-#     1: {
-#         "nome": "João da Silva",
-#         "telefone": "(24) 99999-1111",
-#         "cpf": "123.456.789-00"
-#     }
-# }
-
-
-# 2. Dicionário de Veículos (veiculos) Chave principal: placa padronizada em maiúsculas (str), vinculada ao cliente por id_cliente.
-
-# veiculos = {
-#     "ABC1D23": {
-#         "codigo_veiculo": 1,
-#         "id_cliente": 1,
-#         "marca": "Fiat",
-#         "modelo": "Uno",
-#         "motorizacao": "Flex",
-#         "ano": 2020
-#     }
-# }
-
-
-# 3. Catálogo Fixo de Serviços (catalogo_servicos) Tabela pré-cadastrada com os serviços e valores da oficina.
-
-# catalogo_servicos = {
-#     1: {"descricao": "Troca de óleo", "valor": 180.00},
-#     2: {"descricao": "Alinhamento", "valor": 100.00},
-#     3: {"descricao": "Balanceamento", "valor": 80.00},
-#     4: {"descricao": "Revisão completa", "valor": 450.00},
-#     5: {"descricao": "Troca de pastilhas de freio", "valor": 250.00},
-#     6: {"descricao": "Diagnóstico eletrônico", "valor": 120.00}
-# }
-
-
-# 4. Dicionário de Ordens de Serviço (servicos) Chave principal: código único do serviço (int, sequencial), vinculada ao veículo pela placa.
-
-# servicos = {
-#     1: {
-#         "placa": "ABC1D23",
-#         "descricao": "Troca de óleo",
-#         "valor": 180.00,
-#         "data_entrada": "11/12/2026",
-#         "data_conclusao": None,
-#         "status": "Em andamento"
-#     }
-# }
-
-# Dicionário de clientes criado para testes da função cadastro_veículos
-clientes = {
-    1: {
-        "nome": "João da Silva",
-        "telefone": "(24) 99999-1111",
-        "cpf": "12345678900"
-    },
-    2: {
-        "nome": "Maria Oliveira",
-        "telefone": "(21) 98888-2222",
-        "cpf": "98765432111"
-    },
-    3: {
-        "nome": "Carlos Eduardo Souza",
-        "telefone": "(11) 97777-3333",
-        "cpf": "45678912322"
-    }
-}
-
-veiculos = {
-    "ABC1D23": {
-        "codigo_veiculo": 1,
-        "id_cliente": 1,
-        "marca": "Fiat",
-        "modelo": "Uno",
-        "motorizacao": "Flex",
-        "ano": "2015"
-    }
-}
 import tkinter as tk
 from tkinter import messagebox, simpledialog
 
@@ -157,7 +76,7 @@ def cadastro_veiculos(veiculos, clientes):
 
     try:
         while True:
-            # 1. Validação do CPF e busca do cliente
+            #validação do CPF e busca do cliente
             while True:
                 entrada_cpf = input_popup(
                     "Proprietário do Veículo",
@@ -208,7 +127,7 @@ def cadastro_veiculos(veiculos, clientes):
                 msg_popup("Cliente encontrado", f"Cliente encontrado: {nome_cliente} (ID {id_cliente_encontrado})")
                 break
 
-            # 2. Validação da placa do veículo
+            #validação da placa do veículo
             while True:
                 entrada_placa = input_popup(
                     "Placa do Veículo",
@@ -237,7 +156,7 @@ def cadastro_veiculos(veiculos, clientes):
 
                 break
 
-            # 3. Campos do veículo
+            #inicio dos dados do veículo para cadastro
             msg_popup(
                 "Dados do Veículo",
                 f"Cadastro do veículo para a placa {placa_informada}.\nPreencha com os seguintes dados:",
@@ -321,7 +240,7 @@ def cadastro_veiculos(veiculos, clientes):
                     continue
                 break
 
-            # 4. Geração do código sequencial e salvamento em veiculos
+            #Geração do código sequencial e salvamento em veiculos
             try:
                 if veiculos:
                     proximo_codigo = max(dados["codigo_veiculo"] for dados in veiculos.values()) + 1
@@ -348,6 +267,3 @@ def cadastro_veiculos(veiculos, clientes):
     except KeyboardInterrupt:
         msg_popup("Interrompido", "Cadastro de veículo interrompido pelo usuário. Retornando ao menu...")
         return
-
-
-cadastro_veiculos(veiculos, clientes)
