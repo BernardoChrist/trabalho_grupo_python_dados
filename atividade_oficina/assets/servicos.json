@@ -44,16 +44,16 @@
     "descricao": "Troca da correia dentada",
     "valor": 680.0,
     "data_entrada": "07/12/2026",
-    "data_conclusao": "08/12/2026",
-    "status": "Em andamento"
+    "data_conclusao": "14/12/2026",
+    "status": "Finalizado"
   },
   "7": {
     "placa": "STU7J89",
     "descricao": "Limpeza de bicos injetores",
     "valor": 240.0,
     "data_entrada": "12/12/2026",
-    "data_conclusao": "12/12/2026",
-    "status": "Em andamento"
+    "data_conclusao": "14/12/2026",
+    "status": "Finalizado"
   },
   "8": {
     "placa": "VWX8K90",
