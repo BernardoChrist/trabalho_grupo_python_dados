@@ -94,5 +94,29 @@
     "data_entrada": "14/12/2026",
     "data_conclusao": "14/12/2026",
     "status": "Finalizado"
+  },
+  "13": {
+    "placa": "DEF2E34",
+    "descricao": "Troca de óleo",
+    "valor": 180.0,
+    "data_entrada": "14/12/2026",
+    "data_conclusao": "14/12/2026",
+    "status": "Finalizado"
+  },
+  "14": {
+    "placa": "DEF2E34",
+    "descricao": "Revisão completa",
+    "valor": 450.0,
+    "data_entrada": "14/12/2026",
+    "data_conclusao": null,
+    "status": "Em andamento"
+  },
+  "15": {
+    "placa": "DEF2E34",
+    "descricao": "Diagnóstico eletrônico",
+    "valor": 120.0,
+    "data_entrada": "14/12/2026",
+    "data_conclusao": null,
+    "status": "Em andamento"
   }
 }

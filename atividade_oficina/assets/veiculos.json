@@ -76,5 +76,13 @@
     "modelo": "Uno",
     "motorizacao": "Flex",
     "ano": "2015"
+  },
+  "AAA9A99": {
+    "codigo_veiculo": 12,
+    "id_cliente": 12,
+    "marca": "Fiat",
+    "modelo": "Argo",
+    "motorizacao": "Flex",
+    "ano": "2024"
   }
 }
